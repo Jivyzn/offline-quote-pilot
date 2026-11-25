@@ -4,7 +4,7 @@
 
 An offline prototype that answers **“How many units can I buy for this budget?”** It retrieves the current price by product code (SKU), uses a LoRA-tuned Qwen3-0.6B model to select the inputs, and returns a whole-unit count with a price-sheet citation. If the price is missing or conflicting, or the model selects the wrong fields, the application asks for clarification.
 
-[Quick start](#quick-start) · [Benchmark results](#iteration-1-results) · [Model & training](docs/MODEL.md) · [Retrieval & validation](docs/RETRIEVAL.md) · [Offline export](docs/OFFLINE.md)
+[Quick start](#quick-start) · [Benchmark results](#iteration-1-results) · [Model & training](#model-and-fine-tuning) · [Retrieval & validation](#retrieval-and-quote-checks) · [Offline export](docs/OFFLINE.md)
 
 ## A quote, end to end
 
@@ -12,7 +12,52 @@ An offline prototype that answers **“How many units can I buy for this budget?
 >
 > **Pilot:** 49 pumps before extra charges. Source: `BP-109-CURRENT`.
 
-The retrieved unit price is **ZAR 426.40**. The model selects the budget and unit price; Python computes `floor(20,893.60 / 426.40) = 49`. The ticket number is irrelevant to the calculation.
+The current sheet lists **ZAR 426.40 per pump**. Qwen sees three numbered values:
+
+| Label | Value | Where it came from |
+|---|---:|---|
+| `N1` | ZAR 20,893.60 | Customer's budget |
+| `N2` | 4227 | Ticket reference |
+| `N3` | ZAR 426.40 | Retrieved price sheet |
+
+Qwen emits a plan in strict JSON. It selects labels and leaves the arithmetic to Python:
+
+```json
+{"op":"max_affordable","a":"N1","b":"N3"}
+```
+
+Python resolves those labels and computes **⌊20,893.60 ÷ 426.40⌋ = 49**. The final check requires the chosen labels to match the verified budget and price. The application attaches the ID of the retrieved sheet as the citation.
+
+## Model and fine-tuning
+
+| Setting | Recorded pilot |
+|---|---|
+| Base model | [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B): 28 decoder layers, hidden size 1,024, 16 query heads and 8 key/value heads |
+| What's trainable | Rank-8 LoRA on `q_proj` and `v_proj` in every layer; alpha 16, dropout 0.05. The base model stays frozen. |
+| Parameter count | **1,146,880 trainable** out of **597,196,800** total with the adapter (**0.1920%**). That is 24,576 query parameters + 16,384 value parameters per layer, × 28 layers. |
+| Precision | Unquantized BF16 base and FP32 adapter parameters during training; unquantized FP16 base for inference |
+| Final training run | Lab 09 continued from the Lab 07 adapter with AdamW, a `3e-5` learning rate after a 10-update warmup, and 4 examples per update (microbatch 1 × accumulation 4) |
+| Training cost | **7,074 updates in about 2 hours**; 28,296 example exposures (~3.63 passes). Peak PyTorch tensor allocation was **2,002 MiB** on the RTX 3050 Laptop GPU. |
+
+Only the target JSON and end-of-sequence token contribute to training loss; the prompt and padding are masked. A missing-input example teaches the model to emit `{"op":null,"a":null,"b":null}`. The released planner uses greedy decoding with thinking disabled and at most 128 new tokens.
+
+### What the model trained on
+
+| Lab 09 synthetic data | Prompts |
+|---|---:|
+| Replayed Lab 07 cases: 1,500 original arithmetic prompts, 1,500 rewrites with reordered numbers, and 600 abstention prompts | 3,600 |
+| New budget questions with the price stated directly | 2,400 |
+| New questions with a supplied price-sheet passage | 1,200 |
+| New questions with no available price | 600 |
+| **Total distinct prompts** | **7,800** |
+
+We varied where the budget, price, and reference appeared because exact arithmetic still gives a wrong answer when the model chooses the wrong number. The added examples include exact multiples, budgets one cent short, and budgets below the price of one unit. Their prices were generated independently of the catalog shipped with the pilot.
+
+See the [full training spec](docs/MODEL.md), [experiment history](docs/EXPERIMENTS.md), and [recorded training metrics and dataset hashes](benchmarks/training-runs.json).
+
+## Retrieval and quote checks
+
+The released pilot looks up an **exact product code** in a [local, fictional catalog](lab08/price_passages.jsonl): 20 records across 15 SKUs, including archived, conflicting, and missing-price entries. It verifies that there is one current sheet with a usable ZAR unit price and one explicit budget before calling the model. The earlier retrieval demo ranked passages using embeddings; the released quote path uses a local SKU index.
 
 ```mermaid
 flowchart LR
@@ -24,15 +69,7 @@ flowchart LR
     V -->|"Invalid selection or abstention"| C
 ```
 
-The catalog is a local file, and the app retrieves by **exact SKU**. The price sheet supplies the price; the model does not have to remember it. The final check verifies that the selected budget came from the question and the unit price came from the current sheet.
-
-## Model at a glance
-
-| Model | Fine-tuning | Training data |
-|---|---|---|
-| Qwen3-0.6B, 28 layers | Rank-8 LoRA on query and value projections; **1,146,880** trainable parameters (**0.1920%**) | **7,800** synthetic prompts in the continuation run; **7,074** optimizer updates |
-
-See [Model, fine-tuning, and training data](docs/MODEL.md) for parameter accounting, loss masking, exact optimizer settings, dataset composition, and recorded training runs. The [experiment log](docs/EXPERIMENTS.md) gives the sequence of design changes.
+The first quote regression produced six unnecessary clarifications on BP-109. We kept the weights and evidence fixed and normalized the already-verified budget wording from `Spending limit: ZAR …` to `My budget is ZAR …` in the model prompt. The rerun recovered all six. See the [retrieval and validation walkthrough](docs/RETRIEVAL.md) for the full path.
 
 ## Iteration 1 results
 
