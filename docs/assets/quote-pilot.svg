@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="310" viewBox="0 0 1040 310" role="img" aria-labelledby="title description">
+  <title id="title">Offline Quote Pilot</title>
+  <desc id="description">A local quoting prototype with an example: a budget of 20,893.60 rand at 426.40 rand per pump buys 49 units, cited to BP-109-CURRENT.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#111e34"/>
+      <stop offset="1" stop-color="#0b1525"/>
+    </linearGradient>
+    <linearGradient id="line">
+      <stop stop-color="#57debe"/>
+      <stop offset="1" stop-color="#79a8fe"/>
+    </linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="#a0b8dd" stroke-opacity=".07"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="1038" height="308" rx="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#surface)" d="M0 0H1040V310H0z"/>
+    <path fill="url(#grid)" d="M0 0H1040V310H0z"/>
+    <path d="M0 2H1040" stroke="url(#line)" stroke-width="4"/>
+    <g font-family="system-ui,Segoe UI,sans-serif">
+      <circle cx="57" cy="68" r="5" fill="#59dfbc"/>
+      <text x="72" y="73" fill="#8eead3" font-weight="650" font-size="14" letter-spacing="2.4">LOCAL AI PROTOTYPE</text>
+      <text x="51" y="147" fill="#f5f8ff" font-size="58" font-weight="750" letter-spacing="-2">Offline Quote Pilot</text>
+      <text x="54" y="191" fill="#bfcde2" font-size="23">Product quotes backed by local price sheets.</text>
+      <g font-size="15" font-weight="650">
+        <rect x="54" y="230" width="126" height="34" rx="8" fill="#1d2b44" stroke="#334460"/>
+        <text x="117" y="252" text-anchor="middle" fill="#dae7fd">Qwen3-0.6B</text>
+        <rect x="190" y="230" width="68" height="34" rx="8" fill="#1d2b44" stroke="#334460"/>
+        <text x="224" y="252" text-anchor="middle" fill="#dae7fd">LoRA</text>
+        <rect x="268" y="230" width="134" height="34" rx="8" fill="#1d2b44" stroke="#334460"/>
+        <text x="335" y="252" text-anchor="middle" fill="#dae7fd">SKU retrieval</text>
+      </g>
+      <rect x="640" y="38" width="352" height="234" rx="17" fill="#18263d" stroke="#405472"/>
+      <text x="665" y="70" fill="#a9c4f0" font-size="12" font-weight="650" letter-spacing="2.2">EXAMPLE QUOTE</text>
+      <text x="665" y="107" fill="#bac8dc" font-size="15">Budget</text>
+      <text x="968" y="107" fill="#f0f5fd" text-anchor="end" font-size="16" font-weight="650">ZAR 20,893.60</text>
+      <text x="665" y="133" fill="#bac8dc" font-size="15">Unit price</text>
+      <text x="968" y="133" fill="#f0f5fd" text-anchor="end" font-size="16" font-weight="650">ZAR 426.40</text>
+      <path d="M665 152H968" stroke="#435572"/>
+      <text x="663" y="196" fill="#72ebca" font-size="34" font-weight="750">49 units</text>
+      <text x="968" y="194" fill="#bac8dc" text-anchor="end" font-size="13">before extras</text>
+      <rect x="665" y="218" width="303" height="31" rx="7" fill="#123d3c"/>
+      <text x="678" y="238" fill="#9aefdb" font-size="13" font-weight="600">PRICE SHEET  ·  BP-109-CURRENT</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1038" height="308" rx="24" fill="none" stroke="#354763"/>
+</svg>

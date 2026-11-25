@@ -1,32 +1,46 @@
-# Business Quote Pilot
+# Offline Quote Pilot
 
-An offline quoting prototype built with **Qwen3-0.6B, LoRA, retrieval by SKU, and exact Python arithmetic**. Given a budget and a product code, it returns the maximum whole quantity before extra charges, with a citation to the current price sheet. Missing or conflicting evidence triggers a clarification.
+![Offline Quote Pilot banner: an example quote for 49 units, backed by the BP-109 price sheet](docs/assets/quote-pilot.svg)
+
+An offline prototype that answers **“How many units can I buy for this budget?”** It retrieves the current price by product code (SKU), uses a LoRA-tuned Qwen3-0.6B model to select the inputs, and returns a whole-unit count with a price-sheet citation. If the price is missing or conflicting, or the model selects the wrong fields, the application asks for clarification.
+
+[Quick start](#quick-start) · [Benchmark results](#iteration-1-results) · [Experiment log](docs/EXPERIMENTS.md) · [Offline export](docs/OFFLINE.md)
+
+## A quote, end to end
+
+> **Customer:** How many BP-109 pumps can I buy before extra charges? Spending limit: ZAR 20,893.60. Ticket 4227.
+>
+> **Pilot:** 49 pumps before extra charges. Source: `BP-109-CURRENT`.
+
+The retrieved unit price is **ZAR 426.40**. The model selects the budget and unit price; Python computes `floor(20,893.60 / 426.40) = 49`. The ticket number is irrelevant to the calculation.
 
 ```mermaid
 flowchart LR
-    Q[Customer enquiry] --> R[Retrieve current SKU price]
-    R --> P[Qwen selects labelled inputs]
-    P --> G[Verify budget and price]
-    G --> C[Calculate and cite]
-    R --> A[Ask for clarification]
-    G --> A
+    Q["Customer enquiry"] --> E["Find and verify the current price"]
+    E --> M["Qwen selects the operation and inputs"]
+    M --> V["Calculate and check the selected inputs"]
+    V -->|"Verified"| O["Quote with a source"]
+    E -->|"Missing or conflicting evidence"| C["Ask for clarification"]
+    V -->|"Invalid selection or abstention"| C
 ```
+
+The catalog is a local file, and the app retrieves by **exact SKU**. The price sheet supplies the price; the model does not have to remember it. The final check verifies that the selected budget came from the question and the unit price came from the current sheet.
 
 ## Iteration 1 results
 
-| Suite | Result | What it checks |
+| Evaluation | Result | What passed |
 |---|---:|---|
-| Held-out arithmetic | **224/224** | Correct operation and inputs, including 24 abstentions |
-| Quote regression | **480/480** | 432 cited quotes, 48 correct clarifications |
-| Fresh quote benchmark | **59/60** | New amounts and wording, including exact, one-cent-short and zero-unit budgets |
+| Held-out arithmetic | **224 / 224** | 200 numeric answers and 24 correct abstentions |
+| Quote regression | **480 / 480** | 432 correct cited quotes and 48 expected clarifications |
+| Fresh quote cases | **59 / 60** | 35 of 36 answerable quotes and all 24 expected clarifications |
 
-**Zero wrong quotes were issued** on either quote suite. The fresh miss, `BP-109-one_cent_short`, was an unnecessary clarification and stays in the benchmark for iteration 2. In a separate diagnostic, the raw planner computed on **430/432** questions when the price sheet was withheld. The evidence check is part of the measured system.
+**Zero wrong quotes were issued on either quote suite.** The sole fresh miss, `BP-109-one_cent_short`, was an unnecessary clarification. In a diagnostic with the price sheet withheld, the raw model still returned plans that executed on **430 of 432** answerable questions. That result is why the application checks the evidence before issuing a quote.
 
-The exported 1.44 GiB bundle passed a 35-file checksum check and a GPU smoke test with an empty Hugging Face cache. These are **synthetic benchmarks with a fictional catalog**. See the [experiment log](docs/EXPERIMENTS.md), [metrics](benchmarks/results.json), and [fixed comparison cases](benchmarks/fresh-quotes-v1/cases.json).
+The **1.44 GiB** export verified 35 files and ran on an RTX 3050 Laptop GPU with an empty Hugging Face cache. All scores are from **synthetic cases with a fictional catalog**. See the [evaluation methodology](docs/BENCHMARKS.md) and [recorded metrics](benchmarks/results.json).
 
-## Run the CPU reference checks
+## Quick start
 
-From the repository root, with Python 3.10+:
+Run these from the repository root in Bash (including Bash in WSL). With Python 3.10+, you can check the calculation, retrieval and scoring code without downloading a model:
 
 ```bash
 bash scripts/prepare_benchmarks.sh
@@ -34,11 +48,7 @@ python lab06/evaluate_planner.py --split test --check
 python lab08/evaluate_quotes.py --check
 ```
 
-The generators recreate the synthetic datasets locally. The CPU checks supply known selections to exercise retrieval, arithmetic and grading; they do not run the model.
-
-## Run the GPU benchmark
-
-Use a CUDA-enabled PyTorch environment with Transformers, PEFT, Accelerate, Hugging Face Hub, Tokenizers and Safetensors. The reported run used WSL2 Ubuntu 22.04, Python 3.10, PyTorch 2.10.0+cu128, Transformers 5.20.1, PEFT 0.21.2 and an RTX 3050 Laptop GPU. Cache the base model locally and supply your trained adapter. Training steps are in [the experiment log](docs/EXPERIMENTS.md).
+These checks supply known-correct selections. To benchmark actual model output, use a CUDA-enabled PyTorch environment with Transformers, PEFT, Accelerate, Hugging Face Hub, Tokenizers and Safetensors. Cache the base model locally and supply a trained adapter. The [training walkthrough](docs/EXPERIMENTS.md#train-the-final-planner) shows how to build one.
 
 ```bash
 adapter=lab09/outputs/lab09/adapter
@@ -47,8 +57,16 @@ HF_HUB_OFFLINE=1 python lab08/evaluate_quotes.py --adapter "$adapter"
 HF_HUB_OFFLINE=1 python scripts/fresh_quotes.py --adapter "$adapter" --output runs/fresh-0.6b.json
 ```
 
-Model weights and adapters are stored separately from the source. The [offline packaging guide](docs/OFFLINE.md) explains how to assemble a bundle from local weights and saved reports.
+The recorded runs used Ubuntu 22.04 under WSL2, Python 3.10, PyTorch 2.10.0+cu128, Transformers 5.20.1 and PEFT 0.21.2. Weights are stored separately from source. To copy the runtime and local weights into a movable folder, follow the [offline export guide](docs/OFFLINE.md).
 
-## What’s next
+## Project map
 
-Run a stock ~2B model on the same 60 cases before training it. Hold retrieval, arithmetic and the guard fixed; report raw selection, correct quotes, clarifications, runtime and memory. Label the stock-2B versus tuned-0.6B comparison as a system comparison: it changes both the base model and tuning. A stock-0.6B control would help isolate the size effect.
+| Path | What to look for |
+|---|---|
+| [`lab05/`](lab05/) and [`lab06/`](lab06/) | Exact decimal calculation, numbered input labels, and arithmetic evaluation |
+| [`lab07/`](lab07/) and [`lab09/`](lab09/) | Training the indexed planner and continuing LoRA training |
+| [`lab08/`](lab08/) | SKU lookup, price-sheet data, evidence checks, and quote evaluation |
+| [`lab10/`](lab10/) | Building and running the offline export |
+| [`benchmarks/`](benchmarks/) | Recorded metrics and the fixed 60-case comparison set |
+
+Iteration 2 will replay those [same 60 cases](benchmarks/fresh-quotes-v1/cases.json) against a stock ~2B planner before tuning it. Retrieval, arithmetic and the quote check will stay fixed so the comparison shows what changed in the planner.
