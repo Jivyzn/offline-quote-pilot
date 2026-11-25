@@ -1,6 +1,6 @@
 # Benchmark methodology
 
-[Back to the project overview](../README.md) · [Recorded metrics](../benchmarks/results.json)
+[Back to the project overview](../README.md) · [Recorded metrics](../benchmarks/results.json) · [Training run metrics](../benchmarks/training-runs.json)
 
 The published baseline is **Qwen3-0.6B with the Lab 09 LoRA**, run locally in FP16. The first two suites were reproduced from the offline bundle. The fresh suite uses new wording and amounts against the same fictional price catalog.
 

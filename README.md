@@ -4,7 +4,7 @@
 
 An offline prototype that answers **“How many units can I buy for this budget?”** It retrieves the current price by product code (SKU), uses a LoRA-tuned Qwen3-0.6B model to select the inputs, and returns a whole-unit count with a price-sheet citation. If the price is missing or conflicting, or the model selects the wrong fields, the application asks for clarification.
 
-[Quick start](#quick-start) · [Benchmark results](#iteration-1-results) · [Experiment log](docs/EXPERIMENTS.md) · [Offline export](docs/OFFLINE.md)
+[Quick start](#quick-start) · [Benchmark results](#iteration-1-results) · [Model & training](docs/MODEL.md) · [Retrieval & validation](docs/RETRIEVAL.md) · [Offline export](docs/OFFLINE.md)
 
 ## A quote, end to end
 
@@ -25,6 +25,14 @@ flowchart LR
 ```
 
 The catalog is a local file, and the app retrieves by **exact SKU**. The price sheet supplies the price; the model does not have to remember it. The final check verifies that the selected budget came from the question and the unit price came from the current sheet.
+
+## Model at a glance
+
+| Model | Fine-tuning | Training data |
+|---|---|---|
+| Qwen3-0.6B, 28 layers | Rank-8 LoRA on query and value projections; **1,146,880** trainable parameters (**0.1920%**) | **7,800** synthetic prompts in the continuation run; **7,074** optimizer updates |
+
+See [Model, fine-tuning, and training data](docs/MODEL.md) for parameter accounting, loss masking, exact optimizer settings, dataset composition, and recorded training runs. The [experiment log](docs/EXPERIMENTS.md) gives the sequence of design changes.
 
 ## Iteration 1 results
 

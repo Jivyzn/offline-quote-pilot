@@ -1,0 +1,107 @@
+{
+  "provenance": "Selected fields from the recorded local training logs; machine paths omitted.",
+  "model": "Qwen/Qwen3-0.6B",
+  "peft_trainable_parameters": 1146880,
+  "peft_total_parameters": 597196800,
+  "runs": [
+    {
+      "lab": 6,
+      "initial_adapter": null,
+      "tokenization_check": {
+        "status": "passed",
+        "examples_checked": 3600,
+        "by_target_operation": {
+          "flow_per_hour": 500,
+          "remaining_items": 500,
+          "max_affordable": 500,
+          "total_flow": 500,
+          "total_cost": 500,
+          "min_pumps": 500,
+          "abstain": 600
+        },
+        "dataset_sha256": "09fe7c348ed624394b96f324e5ad39d0b7a32d7709b118d32d0fa8960c97a7f1",
+        "longest_sequence_tokens": 382,
+        "loss_labels": "prompt and padding masked; JSON selection and EOS supervised"
+      },
+      "training_summary": {
+        "status": "complete",
+        "completed_optimizer_updates": 900,
+        "attempted_optimizer_updates": 900,
+        "skipped_fp16_overflows": 0,
+        "examples_seen": 3600,
+        "first_training_loss": 0.12252353405347094,
+        "last_training_loss": 4.496113092500309e-06,
+        "adapter_tensors_changed": 112,
+        "adapter_tensors_total": 112,
+        "seconds": 865.014,
+        "peak_pytorch_tensor_memory_mib": 1969.8
+      }
+    },
+    {
+      "lab": 7,
+      "initial_adapter": null,
+      "tokenization_check": {
+        "status": "passed",
+        "examples_checked": 3600,
+        "by_target_operation": {
+          "flow_per_hour": 500,
+          "remaining_items": 500,
+          "max_affordable": 500,
+          "total_flow": 500,
+          "total_cost": 500,
+          "min_pumps": 500,
+          "abstain": 600
+        },
+        "dataset_sha256": "5e6086afee097364ec92d7e047a3646d0c7564a22bcc35b755e20643a7d2ae4a",
+        "longest_sequence_tokens": 396,
+        "loss_labels": "prompt and padding masked; JSON selection and EOS supervised"
+      },
+      "training_summary": {
+        "status": "complete",
+        "completed_optimizer_updates": 900,
+        "attempted_optimizer_updates": 900,
+        "skipped_fp16_overflows": 0,
+        "examples_seen": 3600,
+        "first_training_loss": 0.19575137918582186,
+        "last_training_loss": 4.832360559703375e-06,
+        "adapter_tensors_changed": 112,
+        "adapter_tensors_total": 112,
+        "seconds": 883.609,
+        "peak_pytorch_tensor_memory_mib": 1998.8
+      }
+    },
+    {
+      "lab": 9,
+      "initial_adapter": "Lab 07",
+      "tokenization_check": {
+        "status": "passed",
+        "examples_checked": 7800,
+        "by_target_operation": {
+          "flow_per_hour": 500,
+          "remaining_items": 500,
+          "max_affordable": 4100,
+          "total_flow": 500,
+          "total_cost": 500,
+          "min_pumps": 500,
+          "abstain": 1200
+        },
+        "dataset_sha256": "f5dc8ca9c99f7fba1bd5252f60e9fcdf0fc50dfcada417cb1473e4c18225ebf5",
+        "longest_sequence_tokens": 398,
+        "loss_labels": "prompt and padding masked; JSON selection and EOS supervised"
+      },
+      "training_summary": {
+        "status": "complete",
+        "completed_optimizer_updates": 7074,
+        "attempted_optimizer_updates": 7074,
+        "skipped_fp16_overflows": 0,
+        "examples_seen": 28296,
+        "first_training_loss": 7.216191420411633e-06,
+        "last_training_loss": 6.548114939164407e-08,
+        "adapter_tensors_changed": 112,
+        "adapter_tensors_total": 112,
+        "seconds": 7200.433,
+        "peak_pytorch_tensor_memory_mib": 2002.0
+      }
+    }
+  ]
+}

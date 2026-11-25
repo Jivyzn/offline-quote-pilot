@@ -1,6 +1,6 @@
 # Experiment log
 
-[Back to the project overview](../README.md) · [Benchmark methodology](BENCHMARKS.md)
+[Back to the project overview](../README.md) · [Benchmark methodology](BENCHMARKS.md) · [Model and training specification](MODEL.md) · [Retrieval pipeline](RETRIEVAL.md)
 
 The project began as a JSON extraction exercise and became a prototype with separate components for retrieval, input selection, and exact calculation. The changes below show which problem each experiment addressed.
 
