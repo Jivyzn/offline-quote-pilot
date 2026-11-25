@@ -1,0 +1,23 @@
+{
+  "reported_by": "local WSL2 laptop runs",
+  "model": "Qwen/Qwen3-0.6B",
+  "adapter": "Lab 09",
+  "inference_dtype": "float16",
+  "offline_smoke_passed": true,
+  "bundle_size_gib": 1.44,
+  "bundle_files_verified": 35,
+  "arithmetic": {
+    "held_out": true, "passed": 224, "cases": 224, "exact_selections": 224,
+    "correct_abstentions": 24, "seconds": 32.547, "peak_torch_allocated_mib": 1549.2
+  },
+  "quote_regression": {
+    "passed": 480, "cases": 480, "correct_cited_quotes": 432,
+    "correct_clarifications": 48, "wrong_quotes": 0, "seconds": 133.974,
+    "without_price_sheet": {"computed": 430, "unknown_label": 2}
+  },
+  "fresh_quotes_v1": {
+    "passed": 59, "cases": 60, "correct_quotes": 35, "answerable": 36,
+    "correct_clarifications": 24, "wrong_quotes": 0,
+    "failed_ids": ["BP-109-one_cent_short"]
+  }
+}

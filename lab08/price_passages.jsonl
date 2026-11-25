@@ -1,0 +1,20 @@
+{"id":"BP-101-CURRENT","sku":"BP-101","current":true,"text":"Current wholesale price for the BP-101: ZAR 106.00 per pump, before extras."}
+{"id":"BP-102-CURRENT","sku":"BP-102","current":true,"text":"Order the BP-102 at ZAR 87.50 per pump. This unit price excludes extra charges."}
+{"id":"BP-103-CURRENT","sku":"BP-103","current":true,"text":"The current BP-103 unit price is ZAR 112.65 per pump, before extras."}
+{"id":"BP-104-CURRENT","sku":"BP-104","current":true,"text":"Standard base cost: ZAR 179.90 per pump for the BP-104 before additional charges."}
+{"id":"BP-105-CURRENT","sku":"BP-105","current":true,"text":"The supplier charges ZAR 205.25 per pump for product BP-105, excluding extras."}
+{"id":"BP-106-CURRENT","sku":"BP-106","current":true,"text":"Current BP-106 rate: ZAR 249.00 per pump. Delivery and other charges are separate."}
+{"id":"BP-107-CURRENT","sku":"BP-107","current":true,"text":"Each BP-107 is priced at ZAR 310.75 per pump without additional fees."}
+{"id":"BP-108-CURRENT","sku":"BP-108","current":true,"text":"The current unit price for the BP-108 is ZAR 399.99 per pump, before extras."}
+{"id":"BP-109-CURRENT","sku":"BP-109","current":true,"text":"The BP-109 supplier quotes ZAR 426.40 per pump. Additional charges are outside this sheet."}
+{"id":"BP-110-CURRENT","sku":"BP-110","current":true,"text":"Today the BP-110 costs ZAR 512.80 per pump, excluding any extras."}
+{"id":"BP-111-CURRENT","sku":"BP-111","current":true,"text":"Our per-unit price for model BP-111 is ZAR 705.50 per pump before any additional charges."}
+{"id":"BP-112-CURRENT","sku":"BP-112","current":true,"text":"For BP-112 orders the standard rate is ZAR 1,125.00 per pump, before extras."}
+{"id":"BP-101-ARCHIVE","sku":"BP-101","current":false,"text":"Old BP-101 price: ZAR 85.00 per pump."}
+{"id":"BP-103-ARCHIVE","sku":"BP-103","current":false,"text":"Superseded rate for the BP-103: ZAR 90.00 per pump."}
+{"id":"BP-108-ARCHIVE","sku":"BP-108","current":false,"text":"Old BP-108 unit cost: ZAR 315.00 per pump."}
+{"id":"BP-112-ARCHIVE","sku":"BP-112","current":false,"text":"Archived BP-112 price: ZAR 995.00 per pump."}
+{"id":"BP-801-ARCHIVE","sku":"BP-801","current":false,"text":"No longer offered: the BP-801 was ZAR 217.00 per pump."}
+{"id":"BP-802-CURRENT-A","sku":"BP-802","current":true,"text":"Current BP-802 listing: ZAR 188.00 per pump before extras."}
+{"id":"BP-802-CURRENT-B","sku":"BP-802","current":true,"text":"Current BP-802 listing: ZAR 192.00 per pump before extras."}
+{"id":"BP-803-CURRENT","sku":"BP-803","current":true,"text":"A price for BP-803 has not yet been entered on this current sheet."}

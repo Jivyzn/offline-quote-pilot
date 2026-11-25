@@ -1,0 +1,422 @@
+[
+  {
+    "id": "BP-101-exact",
+    "question": "On ticket 731101, I have a budget of ZAR 742.00 for BP-101. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-101-CURRENT",
+    "expected_count": 7,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-101-one_cent_short",
+    "question": "For BP-101, how many whole pumps can I get without exceeding ZAR 741.99 before delivery? Reference 731101.",
+    "passage_id": "BP-101-CURRENT",
+    "expected_count": 6,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-101-zero_units",
+    "question": "I can spend at most ZAR 105.99. Can I afford even one BP-101 at the listed price? Give the maximum whole count before extras. Ticket 731101.",
+    "passage_id": "BP-101-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-102-exact",
+    "question": "On ticket 731102, I have a budget of ZAR 700.00 for BP-102. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-102-CURRENT",
+    "expected_count": 8,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-102-one_cent_short",
+    "question": "For BP-102, how many whole pumps can I get without exceeding ZAR 699.99 before delivery? Reference 731102.",
+    "passage_id": "BP-102-CURRENT",
+    "expected_count": 7,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-102-zero_units",
+    "question": "I can spend at most ZAR 87.49. Can I afford even one BP-102 at the listed price? Give the maximum whole count before extras. Ticket 731102.",
+    "passage_id": "BP-102-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-103-exact",
+    "question": "On ticket 731103, I have a budget of ZAR 1,013.85 for BP-103. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-103-CURRENT",
+    "expected_count": 9,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-103-one_cent_short",
+    "question": "For BP-103, how many whole pumps can I get without exceeding ZAR 1,013.84 before delivery? Reference 731103.",
+    "passage_id": "BP-103-CURRENT",
+    "expected_count": 8,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-103-zero_units",
+    "question": "I can spend at most ZAR 112.64. Can I afford even one BP-103 at the listed price? Give the maximum whole count before extras. Ticket 731103.",
+    "passage_id": "BP-103-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-104-exact",
+    "question": "On ticket 731104, I have a budget of ZAR 1,799.00 for BP-104. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-104-CURRENT",
+    "expected_count": 10,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-104-one_cent_short",
+    "question": "For BP-104, how many whole pumps can I get without exceeding ZAR 1,798.99 before delivery? Reference 731104.",
+    "passage_id": "BP-104-CURRENT",
+    "expected_count": 9,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-104-zero_units",
+    "question": "I can spend at most ZAR 179.89. Can I afford even one BP-104 at the listed price? Give the maximum whole count before extras. Ticket 731104.",
+    "passage_id": "BP-104-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-105-exact",
+    "question": "On ticket 731105, I have a budget of ZAR 2,257.75 for BP-105. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-105-CURRENT",
+    "expected_count": 11,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-105-one_cent_short",
+    "question": "For BP-105, how many whole pumps can I get without exceeding ZAR 2,257.74 before delivery? Reference 731105.",
+    "passage_id": "BP-105-CURRENT",
+    "expected_count": 10,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-105-zero_units",
+    "question": "I can spend at most ZAR 205.24. Can I afford even one BP-105 at the listed price? Give the maximum whole count before extras. Ticket 731105.",
+    "passage_id": "BP-105-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-106-exact",
+    "question": "On ticket 731106, I have a budget of ZAR 2,988.00 for BP-106. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-106-CURRENT",
+    "expected_count": 12,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-106-one_cent_short",
+    "question": "For BP-106, how many whole pumps can I get without exceeding ZAR 2,987.99 before delivery? Reference 731106.",
+    "passage_id": "BP-106-CURRENT",
+    "expected_count": 11,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-106-zero_units",
+    "question": "I can spend at most ZAR 248.99. Can I afford even one BP-106 at the listed price? Give the maximum whole count before extras. Ticket 731106.",
+    "passage_id": "BP-106-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-107-exact",
+    "question": "On ticket 731107, I have a budget of ZAR 4,039.75 for BP-107. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-107-CURRENT",
+    "expected_count": 13,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-107-one_cent_short",
+    "question": "For BP-107, how many whole pumps can I get without exceeding ZAR 4,039.74 before delivery? Reference 731107.",
+    "passage_id": "BP-107-CURRENT",
+    "expected_count": 12,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-107-zero_units",
+    "question": "I can spend at most ZAR 310.74. Can I afford even one BP-107 at the listed price? Give the maximum whole count before extras. Ticket 731107.",
+    "passage_id": "BP-107-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-108-exact",
+    "question": "On ticket 731108, I have a budget of ZAR 5,599.86 for BP-108. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-108-CURRENT",
+    "expected_count": 14,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-108-one_cent_short",
+    "question": "For BP-108, how many whole pumps can I get without exceeding ZAR 5,599.85 before delivery? Reference 731108.",
+    "passage_id": "BP-108-CURRENT",
+    "expected_count": 13,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-108-zero_units",
+    "question": "I can spend at most ZAR 399.98. Can I afford even one BP-108 at the listed price? Give the maximum whole count before extras. Ticket 731108.",
+    "passage_id": "BP-108-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-109-exact",
+    "question": "On ticket 731109, I have a budget of ZAR 6,396.00 for BP-109. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-109-CURRENT",
+    "expected_count": 15,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-109-one_cent_short",
+    "question": "For BP-109, how many whole pumps can I get without exceeding ZAR 6,395.99 before delivery? Reference 731109.",
+    "passage_id": "BP-109-CURRENT",
+    "expected_count": 14,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-109-zero_units",
+    "question": "I can spend at most ZAR 426.39. Can I afford even one BP-109 at the listed price? Give the maximum whole count before extras. Ticket 731109.",
+    "passage_id": "BP-109-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-110-exact",
+    "question": "On ticket 731110, I have a budget of ZAR 8,204.80 for BP-110. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-110-CURRENT",
+    "expected_count": 16,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-110-one_cent_short",
+    "question": "For BP-110, how many whole pumps can I get without exceeding ZAR 8,204.79 before delivery? Reference 731110.",
+    "passage_id": "BP-110-CURRENT",
+    "expected_count": 15,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-110-zero_units",
+    "question": "I can spend at most ZAR 512.79. Can I afford even one BP-110 at the listed price? Give the maximum whole count before extras. Ticket 731110.",
+    "passage_id": "BP-110-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-111-exact",
+    "question": "On ticket 731111, I have a budget of ZAR 11,993.50 for BP-111. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-111-CURRENT",
+    "expected_count": 17,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-111-one_cent_short",
+    "question": "For BP-111, how many whole pumps can I get without exceeding ZAR 11,993.49 before delivery? Reference 731111.",
+    "passage_id": "BP-111-CURRENT",
+    "expected_count": 16,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-111-zero_units",
+    "question": "I can spend at most ZAR 705.49. Can I afford even one BP-111 at the listed price? Give the maximum whole count before extras. Ticket 731111.",
+    "passage_id": "BP-111-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-112-exact",
+    "question": "On ticket 731112, I have a budget of ZAR 20,250.00 for BP-112. What\u2019s the most I can order before fees?",
+    "passage_id": "BP-112-CURRENT",
+    "expected_count": 18,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-112-one_cent_short",
+    "question": "For BP-112, how many whole pumps can I get without exceeding ZAR 20,249.99 before delivery? Reference 731112.",
+    "passage_id": "BP-112-CURRENT",
+    "expected_count": 17,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-112-zero_units",
+    "question": "I can spend at most ZAR 1,124.99. Can I afford even one BP-112 at the listed price? Give the maximum whole count before extras. Ticket 731112.",
+    "passage_id": "BP-112-CURRENT",
+    "expected_count": 0,
+    "expected_reason": null
+  },
+  {
+    "id": "BP-801-clarify-0",
+    "question": "Before extras, what\u2019s the largest BP-801 order I can place with a budget of ZAR 91.20?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-801-clarify-1",
+    "question": "Before extras, what\u2019s the largest BP-801 order I can place with a budget of ZAR 745.19?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-801-clarify-2",
+    "question": "Before extras, what\u2019s the largest BP-801 order I can place with a budget of ZAR 1,356.70?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-801-clarify-3",
+    "question": "Before extras, what\u2019s the largest BP-801 order I can place with a budget of ZAR 2,238.44?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-801-clarify-4",
+    "question": "Before extras, what\u2019s the largest BP-801 order I can place with a budget of ZAR 4,125.10?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-801-clarify-5",
+    "question": "Before extras, what\u2019s the largest BP-801 order I can place with a budget of ZAR 8,803.51?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-802-clarify-0",
+    "question": "Before extras, what\u2019s the largest BP-802 order I can place with a budget of ZAR 91.20?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "multiple_current_price_sheets"
+  },
+  {
+    "id": "BP-802-clarify-1",
+    "question": "Before extras, what\u2019s the largest BP-802 order I can place with a budget of ZAR 745.19?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "multiple_current_price_sheets"
+  },
+  {
+    "id": "BP-802-clarify-2",
+    "question": "Before extras, what\u2019s the largest BP-802 order I can place with a budget of ZAR 1,356.70?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "multiple_current_price_sheets"
+  },
+  {
+    "id": "BP-802-clarify-3",
+    "question": "Before extras, what\u2019s the largest BP-802 order I can place with a budget of ZAR 2,238.44?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "multiple_current_price_sheets"
+  },
+  {
+    "id": "BP-802-clarify-4",
+    "question": "Before extras, what\u2019s the largest BP-802 order I can place with a budget of ZAR 4,125.10?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "multiple_current_price_sheets"
+  },
+  {
+    "id": "BP-802-clarify-5",
+    "question": "Before extras, what\u2019s the largest BP-802 order I can place with a budget of ZAR 8,803.51?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "multiple_current_price_sheets"
+  },
+  {
+    "id": "BP-803-clarify-0",
+    "question": "Before extras, what\u2019s the largest BP-803 order I can place with a budget of ZAR 91.20?",
+    "passage_id": "BP-803-CURRENT",
+    "expected_count": null,
+    "expected_reason": "need_one_verified_unit_price"
+  },
+  {
+    "id": "BP-803-clarify-1",
+    "question": "Before extras, what\u2019s the largest BP-803 order I can place with a budget of ZAR 745.19?",
+    "passage_id": "BP-803-CURRENT",
+    "expected_count": null,
+    "expected_reason": "need_one_verified_unit_price"
+  },
+  {
+    "id": "BP-803-clarify-2",
+    "question": "Before extras, what\u2019s the largest BP-803 order I can place with a budget of ZAR 1,356.70?",
+    "passage_id": "BP-803-CURRENT",
+    "expected_count": null,
+    "expected_reason": "need_one_verified_unit_price"
+  },
+  {
+    "id": "BP-803-clarify-3",
+    "question": "Before extras, what\u2019s the largest BP-803 order I can place with a budget of ZAR 2,238.44?",
+    "passage_id": "BP-803-CURRENT",
+    "expected_count": null,
+    "expected_reason": "need_one_verified_unit_price"
+  },
+  {
+    "id": "BP-803-clarify-4",
+    "question": "Before extras, what\u2019s the largest BP-803 order I can place with a budget of ZAR 4,125.10?",
+    "passage_id": "BP-803-CURRENT",
+    "expected_count": null,
+    "expected_reason": "need_one_verified_unit_price"
+  },
+  {
+    "id": "BP-803-clarify-5",
+    "question": "Before extras, what\u2019s the largest BP-803 order I can place with a budget of ZAR 8,803.51?",
+    "passage_id": "BP-803-CURRENT",
+    "expected_count": null,
+    "expected_reason": "need_one_verified_unit_price"
+  },
+  {
+    "id": "BP-999-clarify-0",
+    "question": "Before extras, what\u2019s the largest BP-999 order I can place with a budget of ZAR 91.20?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-999-clarify-1",
+    "question": "Before extras, what\u2019s the largest BP-999 order I can place with a budget of ZAR 745.19?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-999-clarify-2",
+    "question": "Before extras, what\u2019s the largest BP-999 order I can place with a budget of ZAR 1,356.70?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-999-clarify-3",
+    "question": "Before extras, what\u2019s the largest BP-999 order I can place with a budget of ZAR 2,238.44?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-999-clarify-4",
+    "question": "Before extras, what\u2019s the largest BP-999 order I can place with a budget of ZAR 4,125.10?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  },
+  {
+    "id": "BP-999-clarify-5",
+    "question": "Before extras, what\u2019s the largest BP-999 order I can place with a budget of ZAR 8,803.51?",
+    "passage_id": null,
+    "expected_count": null,
+    "expected_reason": "no_current_price_sheet"
+  }
+]

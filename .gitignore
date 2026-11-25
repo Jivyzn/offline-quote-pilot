@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+models/
+releases/
+runs/
+outputs/
+*.safetensors
+*.bin
+*.gguf
+*.zip
+lab02/data/
+lab04/data/
+lab10/runtime/lab04/data/
