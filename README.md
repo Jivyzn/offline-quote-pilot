@@ -2,11 +2,23 @@
 
 ![Offline Quote Pilot banner: an example quote for 49 units, backed by the BP-109 price sheet](docs/assets/quote-pilot.svg)
 
-An offline prototype that answers **“How many units can I buy for this budget?”** It retrieves the current price by product code (SKU), uses a LoRA-tuned Qwen3-0.6B model to select the inputs, and returns a whole-unit count with a price-sheet citation. If the price is missing or conflicting, or the model selects the wrong fields, the application asks for clarification.
+An offline prototype that answers **“How many units can I buy for this budget?”** The CPU quote command looks up the current price by product code (SKU), divides the budget by the unit price, and rounds down. If the price is missing or conflicting, it asks for clarification. The repository also contains the Qwen3-0.6B and Qwen2.5-3B experiments that trained a model to select the operation and inputs for broader planning tasks.
 
-[Quick start](#quick-start) · [Benchmark results](#iteration-1-results) · [Model & training](#model-and-fine-tuning) · [Retrieval & validation](#retrieval-and-quote-checks) · [Offline export](docs/OFFLINE.md)
+[Quick start](#quick-start) · [0.6B results](#iteration-1-results) · [3B results and training](#iteration-2-qwen25-3b) · [Retrieval & validation](#retrieval-and-quote-checks) · [Offline export](docs/OFFLINE.md)
 
-## A quote, end to end
+## Quick start
+
+From the repository root, use Python 3.10 or later. The CPU demo uses Python's standard library and the included fictional catalog.
+
+```bash
+python3 scripts/quote_pilot.py quote --sku BP-106 --budget-zar 3071.00
+python3 scripts/quote_pilot.py review --message "Our budget is ZAR 3071.00 for BP-106. Can these pumps arrive by Friday?"
+python3 -m unittest discover -s lab08/tests -v
+```
+
+The first command returns **12 pumps before additional charges**, citing `BP-106-CURRENT`. The second asks for clarification. A free-text review can produce a draft, while the quote command takes an explicit SKU and budget. See [how the CPU quote pilot works](docs/QUOTE_PILOT_CPU.md).
+
+## A quote through the original 0.6B planner
 
 > **Customer:** How many BP-109 pumps can I buy before extra charges? Spending limit: ZAR 20,893.60. Ticket 4227.
 >
@@ -57,7 +69,7 @@ See the [full training spec](docs/MODEL.md), [experiment history](docs/EXPERIMEN
 
 ## Retrieval and quote checks
 
-The released pilot looks up an **exact product code** in a [local, fictional catalog](lab08/price_passages.jsonl): 20 records across 15 SKUs, including archived, conflicting, and missing-price entries. It verifies that there is one current sheet with a usable ZAR unit price and one explicit budget before calling the model. The earlier retrieval demo ranked passages using embeddings; the released quote path uses a local SKU index.
+The original 0.6B pilot looks up an **exact product code** in a [local, fictional catalog](lab08/price_passages.jsonl): 20 records across 15 SKUs, including archived, conflicting, and missing-price entries. It verifies that there is one current sheet with a usable ZAR unit price and one explicit budget before calling the model. The earlier retrieval demo ranked passages using embeddings. The original planner and the CPU quote command both use the local SKU index.
 
 ```mermaid
 flowchart LR
@@ -83,7 +95,22 @@ The first quote regression produced six unnecessary clarifications on BP-109. We
 
 The **1.44 GiB** export verified 35 files and ran on an RTX 3050 Laptop GPU with an empty Hugging Face cache. All scores are from **synthetic cases with a fictional catalog**. See the [evaluation methodology](docs/BENCHMARKS.md) and [recorded metrics](benchmarks/results.json).
 
-## Quick start
+## Iteration 2: Qwen2.5-3B
+
+The 3B experiments used a frozen, nested NF4-quantized [Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) base with BF16 compute. Rank-8 LoRA trained **1,843,200 parameters** on the `q_proj` and `v_proj` layers. The first full run made 180 updates from 720 examples. A second run continued that adapter for 120 updates using 288 new examples and 192 from the earlier training set.
+
+| Synthetic evaluation | 3B base | First adapter | Refined adapter |
+|---|---:|---:|---:|
+| Exact plans on validation | 69 / 144 | 118 / 144 | 139 / 144 |
+| Fresh quote suite | 49 / 60 | 60 / 60 | 60 / 60 |
+| Harder quote suite | 68 / 144 | 140 / 144 | 139 / 144 |
+| Exact plans on separate unseen wording | — | 101 / 144 | 118 / 144 |
+
+In the separate acceptance suite, both adapters correctly answered 144 genuine quote requests but also quoted on 12 requests that asked for something else. Replaying the results with the intent check removed those 12 unsolicited quotes without losing a valid one. Direct calculation recovered all correct quotes on the 96 answerable harder cases. These results led to the CPU quote path.
+
+The [3B training guide](docs/QWEN25_PLANNER_3H.md) shows how to check the data, continue the refined adapter for three hours, and compare checkpoints. The timed run uses 11,088 training examples and holds out 224 validation and 224 test prompts. The table above reports the shorter runs.
+
+## Reproduce the 0.6B benchmark
 
 Run these from the repository root in Bash (including Bash in WSL). With Python 3.10+, you can check the calculation, retrieval and scoring code without downloading a model:
 
@@ -112,6 +139,5 @@ The recorded runs used Ubuntu 22.04 under WSL2, Python 3.10, PyTorch 2.10.0+cu12
 | [`lab07/`](lab07/) and [`lab09/`](lab09/) | Training the indexed planner and continuing LoRA training |
 | [`lab08/`](lab08/) | SKU lookup, price-sheet data, evidence checks, and quote evaluation |
 | [`lab10/`](lab10/) | Building and running the offline export |
+| [`scripts/`](scripts/) | CPU quote CLI, 3B training and comparison, and saved-run replay |
 | [`benchmarks/`](benchmarks/) | Recorded metrics and the fixed 60-case comparison set |
-
-Iteration 2 will replay those [same 60 cases](benchmarks/fresh-quotes-v1/cases.json) against a stock ~2B planner before tuning it. Retrieval, arithmetic and the quote check will stay fixed so the comparison shows what changed in the planner.
